@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Atun's Brownies - Brownies Lumer & Lezat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef7ef;
+            color: #2c1e12;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --brownie: #895129;
+            --brownie-dark: #6b3e1f;
+            --brownie-light: #aa7a50;
+            --gold: #d4a373;
+        }
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--brownie);
+        }
+        .logo-icon {
+            background: var(--brownie);
+            width: 45px;
+            height: 45px;
+            border-radius: 30px 15px 30px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            transform: rotate(5deg);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3e2a1f;
+        }
+        .nav-links a:hover { color: var(--brownie); }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--brownie);
+        }
+        .hero {
+            background: linear-gradient(120deg, #fcecdb, #f7e3d2);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--brownie);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--brownie);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 5px 12px rgba(137,81,41,0.3);
+        }
+        .btn:hover {
+            background: var(--brownie-dark);
+            transform: translateY(-3px);
+        }
+        .hero-img img {
+            max-width: 100%;
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 35px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--brownie);
+            margin-bottom: 2rem;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0.5rem auto;
+        }
+        .products {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: auto;
+        }
+        .product-card {
+            background: #fffbf5;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #f3e2d2;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(137,81,41,0.15);
+        }
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--brownie);
+        }
+        .btn-order {
+            background: var(--brownie);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            margin: 0.5rem 1rem 1.2rem;
+            cursor: pointer;
+            width: calc(100% - 2rem);
+        }
+        .gallery {
+            background: #f9efe5;
+            padding: 4rem 2rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1300px;
+            margin: auto;
+        }
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .testimonials {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        .testi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .testi-card {
+            background: #fef7ef;
+            padding: 1.5rem;
+            border-radius: 28px;
+            width: 280px;
+            border-left: 6px solid var(--brownie);
+        }
+        .cta {
+            background: linear-gradient(115deg, #895129, #6b3e1f);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        .contact-info {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .contact-info a {
+            color: #ffecb3;
+            text-decoration: none;
+        }
+        .btn-wa {
+            background: white;
+            color: var(--brownie);
+            margin-top: 1.5rem;
+            display: inline-block;
+        }
+        footer {
+            background: #261b12;
+            color: #cbad8e;
+            text-align: center;
+            padding: 2rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                background: white;
+                padding: 1rem;
+            }
+            .nav-links.active { display: flex; }
+            .menu-icon { display: block; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon"><i class="fas fa-cookie-bite"></i></div>
+        <div>Atun's <span>Brownies</span></div>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- HERO dengan GAMBAR DARI GOOGLE DRIVE ANDA (ID: IPo85wNXy800mwyPs) -->
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Brownies Lumer Khas <br>Atun's</h1>
+        <p class="tagline" style="margin: 1rem 0 1.5rem;">Resep rahasia keluarga, coklat asli, dan tekstur fudge yang meleleh di mulut.</p>
+        <a href="#produk" class="btn">Pesan Sekarang <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-img">
+        <!-- Gambar dari Google Drive Anda (pastikan izin sudah "Siapa saja dengan tautan dapat melihat") -->
+        <img src="https://cdn.phototourl.com/free/2026-06-09-786b3fb5-6e47-4e85-bb2c-dfeef576eee1.jpg" alt="Brownies Spesial Atun">
+    </div>
+</section>
+
+<!-- PRODUK UNGGULAN -->
+<section id="produk" class="products">
+    <h2 class="section-title">🍫 Varian Brownies Atun</h2>
+    <div class="product-grid">
+        <div class="product-card"><img src="https://cdn.phototourl.com/free/2026-06-09-852bd6e4-cc79-4db6-ba4e-668b714c0098.jpg" alt="Classic Fudge"><h3>Classic Fudge</h3><div class="price">Rp 45.000</div><button class="btn-order" onclick="orderWA('Classic Fudge')"><i class="fab fa-whatsapp"></i> Beli</button></div>
+        <div class="product-card"><img src="https://cdn.phototourl.com/free/2026-06-09-ea751407-af6e-4807-91b5-6872220dda48.jpg" alt="Choco Cheese Lava"><h3>Choco Cheese Lava</h3><div class="price">Rp 58.000</div><button class="btn-order" onclick="orderWA('Choco Cheese Lava')"><i class="fab fa-whatsapp"></i> Beli</button></div>
+        <div class="product-card"><img src="https://cdn.phototourl.com/free/2026-06-06-805fc648-8ae7-46ce-82a8-e0e22499f434.jpg" alt="Matcha"><h3>Matcha White Choco</h3><div class="price">Rp 65.000</div><button class="btn-order" onclick="orderWA('Matcha White Choco')"><i class="fab fa-whatsapp"></i> Beli</button></div>
+        <div class="product-card"><img src="https://cdn.phototourl.com/free/2026-06-06-35e7089c-6a16-429e-ae02-4905881480c4.jpg" alt="Red Velvet"><h3>Red Velvet Brownies</h3><div class="price">Rp 62.000</div><button class="btn-order" onclick="orderWA('Red Velvet')"><i class="fab fa-whatsapp"></i> Beli</button></div>
+        <div class="product-card"><img src="https://cdn.phototourl.com/free/2026-06-06-f5667575-f91f-4b6d-96b9-991ff8a8f1bf.jpg" alt="Tiramisu"><h3>Tiramisu Brownies</h3><div class="price">Rp 70.000</div><button class="btn-order" onclick="orderWA('Tiramisu')"><i class="fab fa-whatsapp"></i> Beli</button></div>
+        <div class="product-card"><img src="https://cdn.phototourl.com/free/2026-06-06-9214102d-5ad1-47b2-8995-3ea01186f505.jpg" alt="Nutty"><h3>Nutty Crunch</h3><div class="price">Rp 67.000</div><button class="btn-order" onclick="orderWA('Nutty Crunch')"><i class="fab fa-whatsapp"></i> Beli</button></div>
+    </div>
+</section>
+
+<!-- GALERI BANYAK GAMBAR BROWNIES -->
+<section id="gallery" class="gallery">
+    <h2 class="section-title">📸 Galeri Brownies Atun</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://cdn.phototourl.com/free/2026-06-09-fad5ab14-a7d6-4471-b77b-5764a4ec37d5.webp"></div>
+        <div class="gallery-item"><img src="https://cdn.phototourl.com/free/2026-06-09-376c3d7b-4e3f-4c5c-9571-f4e441a8e7f4.png"></div>
+        <div class="gallery-item"><img src="https://cdn.phototourl.com/free/2026-06-09-786b3fb5-6e47-4e85-bb2c-dfeef576eee1.jpg"></div>
+        <div class="gallery-item"><img src="https://cdn.phototourl.com/free/2026-06-09-ea751407-af6e-4807-91b5-6872220dda48.jpg"></div>
+        <div class="gallery-item"><img src="https://cdn.phototourl.com/free/2026-06-09-852bd6e4-cc79-4db6-ba4e-668b714c0098.jpg"></div>
+        <div class="gallery-item"><img src="https://cdn.phototourl.com/free/2026-06-06-9214102d-5ad1-47b2-8995-3ea01186f505.jpg"></div>
+    </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="testimonials">
+    <h2 class="section-title">💬 Kata Pelanggan</h2>
+    <div class="testi-grid">
+        <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Browniesnya lumer banget! Jadi langganan."</p><div class="customer">— Sarah M.</div></div>
+        <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Rasa coklatnya autentik, lembut. Rekomended!"</p><div class="customer">— Rizki A.</div></div>
+        <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Enak, cepat sampai. Top deh Atun's."</p><div class="customer">— Dewi L.</div></div>
+    </div>
+</section>
+
+<!-- KONTAK & CTA -->
+<section id="kontak" class="cta">
+    <h2>Pesan & Nikmati Kelezatan</h2>
+    <div class="contact-info">
+        <a href="mailto:raudatunnisalbs@gmail.com"><i class="fas fa-envelope"></i> raudatunnisalbs@gmail.com</a>
+        <a href="https://wa.me/6287654332150" target="_blank"><i class="fab fa-whatsapp"></i> 0876-5433-2150</a>
+    </div>
+    <a href="https://wa.me/6287654332150?text=Halo%20Atun's%20Brownies%2C%20saya%20mau%20order" class="btn btn-wa" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+</section>
+
+<footer>
+    <p>© 2025 Atun's Brownies — Coklat, Cinta & Kebahagiaan</p>
+    <p><i class="fas fa-map-marker-alt"></i> Jakarta | <i class="fab fa-instagram"></i> @atunsbrownies</p>
+</footer>
+
+<script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+    function orderWA(product) {
+        window.open(`https://wa.me/6287654332150?text=Halo%20Atun's%20Brownies%2C%20saya%20tertarik%20dengan%20${product}`, '_blank');
+    }
+    document.getElementById('whatsappBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.open('https://wa.me/6287654332150?text=Halo%20Atun\'s%20Brownies%2C%20saya%20mau%20order', '_blank');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); nav.classList.remove('active'); }
+        });
+    });
+</script>
+</body>
+</html>
